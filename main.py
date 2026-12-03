@@ -3,8 +3,7 @@ import streamlit as st
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.chat_history import BaseChatMessageHistory, InMemoryChatMessageHistory
 from langchain_core.runnables.history import RunnableWithMessageHistory
-from langchain_ollama import ChatOllama
-
+from langserve import RemoteRunnable
 
 
 
@@ -46,7 +45,10 @@ if user_input := st.chat_input("메시지를 입력해 주세요"):
     with st.chat_message("user"):
         st.write(user_input)
 
-    lim = ChatOllama(model="llama-3-8b.Q8_0:latest")
+    lim = RemoteRunnable(
+    "https://entertain-backlit-jolliness.ngrok-free.dev/llm"
+)
+
 
     prompt = ChatPromptTemplate.from_messages([
         ("system", "질문에 대하여 간결하게 답변해 주세요."),
