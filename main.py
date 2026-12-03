@@ -1,13 +1,12 @@
 import streamlit as st
 
-from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.chat_history import BaseChatMessageHistory, InMemoryChatMessageHistory
 from langchain_core.runnables.history import RunnableWithMessageHistory
 from langchain_ollama import ChatOllama
 
-import os 
-os.environ["GOOGLE_API_KEY"] = "AQ.Ab8RN6LIc5QTQjFIIzqaE0Rti8j220JpcwXqBRE7CQCwH20xtA"
+
+
 
 st.set_page_config(
     page_title="지피티",
@@ -46,13 +45,6 @@ if user_input := st.chat_input("메시지를 입력해 주세요"):
 
     with st.chat_message("user"):
         st.write(user_input)
-
-    llm = ChatGoogleGenerativeAI(
-        model="gemini-3.5-flash-lite",
-        timeout=20,
-        max_retries=0,
-        max_tokens=128,
-    )
 
     lim = ChatOllama(model="llama-3-8b.Q8_0:latest")
 
@@ -97,3 +89,4 @@ if user_input := st.chat_input("메시지를 입력해 주세요"):
         "role": "assistant",
         "content": msg
     })
+
